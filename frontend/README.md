@@ -1,16 +1,22 @@
-# React + Vite
+# Frontend - Beauty Skin AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Giao diện web viết bằng React + Vite. Chạy ở cổng **5180** (cấu hình trong `vite.config.js`).
 
-Currently, two official plugins are available:
+## Cài đặt và chạy
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```powershell
+npm install
+npm run dev
+```
 
-## React Compiler
+Mở trình duyệt tại http://localhost:5180
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+> Cần chạy backend (cổng 5050) trước để frontend lấy được dữ liệu. Xem [../backend/README.md](../backend/README.md).
 
-## Expanding the ESLint configuration
+## Các lệnh khác
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```powershell
+npm run build     # build ra thư mục dist
+npm run preview   # chạy thử bản build
+npm run lint      # kiểm tra code bằng ESLint
+```
