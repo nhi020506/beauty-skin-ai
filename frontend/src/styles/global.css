@@ -1,0 +1,114 @@
+/* style chung cho ca website */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+
+/* ---- bien mau ---- */
+:root {
+  --cream: #F3EAD9;   /* nen kem */
+  --card: #FBF7F2;    /* nen the / khung */
+  --dark: #1E1A16;    /* den nau: chu chinh, nut chinh */
+  --accent: #C9A57A;  /* nau nhat: diem nhan */
+  --muted: #786C5F;   /* chu phu */
+  --line: #BEAF9B;    /* duong ke, vien */
+
+  --font: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+/* ---- reset co ban ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--dark);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* ---- khung trang tam thoi ---- */
+/* TODO: lam giao dien chi tiet cho header, footer, menu quan tri (giai doan 2, 5) */
+.page {
+  padding: 32px 24px;
+}
+
+.page h1 {
+  margin-bottom: 8px;
+}
+
+.page p {
+  color: var(--muted);
+}
+
+.shop-header,
+.shop-footer {
+  display: flex;
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+.shop-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.shop-footer {
+  background: var(--dark);
+  color: var(--cream);
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 16px;
+  background: var(--dark);
+  color: var(--cream);
+}
+
+.admin-header {
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+
+/* dien thoai: menu quan tri nam tren */
+@media (max-width: 768px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+}
