@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 07, 2026 at 01:11 PM
+-- Generation Time: Dec 09, 2026 at 10:21 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -20,6 +20,22 @@ SET time_zone = "+00:00";
 --
 -- Database: `beauty_shop`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `activitylogs`
+--
+
+CREATE TABLE `activitylogs` (
+  `Id` int(11) NOT NULL,
+  `StaffId` int(11) DEFAULT NULL,
+  `Action` varchar(50) NOT NULL,
+  `TargetType` varchar(50) DEFAULT NULL,
+  `TargetId` int(11) DEFAULT NULL,
+  `Detail` varchar(500) DEFAULT NULL,
+  `CreatedAt` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -124,6 +140,23 @@ CREATE TABLE `detectedlesions` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `inventorylogs`
+--
+
+CREATE TABLE `inventorylogs` (
+  `Id` int(11) NOT NULL,
+  `ProductVariantId` int(11) NOT NULL,
+  `ChangeQuantity` int(11) NOT NULL,
+  `Type` varchar(20) NOT NULL,
+  `Note` varchar(300) DEFAULT NULL,
+  `StaffId` int(11) DEFAULT NULL,
+  `OrderId` int(11) DEFAULT NULL,
+  `CreatedAt` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `notifications`
 --
 
@@ -197,6 +230,50 @@ CREATE TABLE `orderstatushistory` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `permissions`
+--
+
+CREATE TABLE `permissions` (
+  `Id` int(11) NOT NULL,
+  `Code` varchar(50) NOT NULL,
+  `Name` varchar(100) NOT NULL,
+  `Module` varchar(50) NOT NULL,
+  `IsLocked` bit(1) DEFAULT b'0'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `permissions`
+--
+
+INSERT INTO `permissions` (`Id`, `Code`, `Name`, `Module`, `IsLocked`) VALUES
+(1, 'dashboard.view', 'Xem tổng quan', 'Tổng quan', b'0'),
+(2, 'dashboard.revenue', 'Xem doanh thu, lợi nhuận, giá nhập', 'Tổng quan', b'0'),
+(3, 'product.view', 'Xem sản phẩm', 'Sản phẩm', b'0'),
+(4, 'product.create', 'Thêm sản phẩm', 'Sản phẩm', b'0'),
+(5, 'product.update', 'Sửa thông tin sản phẩm', 'Sản phẩm', b'0'),
+(6, 'product.price', 'Sửa giá nhập, giá bán', 'Sản phẩm', b'0'),
+(7, 'product.delete', 'Ẩn / xóa sản phẩm', 'Sản phẩm', b'0'),
+(8, 'inventory.update', 'Nhập / xuất kho', 'Kho', b'0'),
+(9, 'inventory.history', 'Xem lịch sử nhập / xuất kho', 'Kho', b'0'),
+(10, 'catalog.manage', 'Quản lý danh mục, loại, thương hiệu', 'Sản phẩm', b'0'),
+(11, 'order.view', 'Xem đơn hàng', 'Đơn hàng', b'0'),
+(12, 'order.confirm', 'Xác nhận đơn', 'Đơn hàng', b'0'),
+(13, 'order.ship', 'Giao cho vận chuyển', 'Đơn hàng', b'0'),
+(14, 'order.complete', 'Xác nhận hoàn thành', 'Đơn hàng', b'0'),
+(15, 'order.cancel', 'Hủy đơn', 'Đơn hàng', b'0'),
+(16, 'customer.view', 'Xem khách hàng', 'Khách hàng', b'0'),
+(17, 'customer.lock', 'Khóa / mở khóa khách hàng', 'Khách hàng', b'0'),
+(18, 'review.view', 'Xem đánh giá', 'Đánh giá', b'0'),
+(19, 'review.approve', 'Duyệt / ẩn đánh giá', 'Đánh giá', b'0'),
+(20, 'review.reply', 'Trả lời đánh giá', 'Đánh giá', b'0'),
+(21, 'promotion.view', 'Xem khuyến mãi', 'Khuyến mãi', b'0'),
+(22, 'promotion.manage', 'Tạo, sửa khuyến mãi', 'Khuyến mãi', b'0'),
+(23, 'staff.manage', 'Quản lý nhân viên', 'Hệ thống', b'1'),
+(24, 'role.manage', 'Quản lý phân quyền', 'Hệ thống', b'1');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `productingredients`
 --
 
@@ -245,7 +322,10 @@ CREATE TABLE `productreviews` (
   `Rating` int(11) NOT NULL,
   `Comment` varchar(1000) DEFAULT NULL,
   `IsApproved` bit(1) DEFAULT b'0',
-  `CreatedAt` datetime DEFAULT current_timestamp()
+  `CreatedAt` datetime DEFAULT current_timestamp(),
+  `Reply` varchar(1000) DEFAULT NULL,
+  `RepliedBy` int(11) DEFAULT NULL,
+  `RepliedAt` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -343,6 +423,69 @@ CREATE TABLE `promotions` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `rolepermissions`
+--
+
+CREATE TABLE `rolepermissions` (
+  `RoleId` int(11) NOT NULL,
+  `PermissionId` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `rolepermissions`
+--
+
+INSERT INTO `rolepermissions` (`RoleId`, `PermissionId`) VALUES
+(1, 1),
+(1, 2),
+(1, 3),
+(1, 4),
+(1, 5),
+(1, 6),
+(1, 7),
+(1, 8),
+(1, 9),
+(1, 10),
+(1, 11),
+(1, 12),
+(1, 13),
+(1, 14),
+(1, 15),
+(1, 16),
+(1, 17),
+(1, 18),
+(1, 19),
+(1, 20),
+(1, 21),
+(1, 22),
+(1, 23),
+(1, 24),
+(2, 1),
+(2, 3),
+(2, 11),
+(2, 12),
+(2, 14),
+(2, 15),
+(2, 16),
+(2, 21),
+(3, 1),
+(3, 3),
+(3, 8),
+(3, 9),
+(3, 11),
+(3, 13),
+(4, 1),
+(4, 3),
+(4, 11),
+(4, 16),
+(4, 18),
+(4, 19),
+(4, 20),
+(4, 21);
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `roles`
 --
 
@@ -359,7 +502,9 @@ CREATE TABLE `roles` (
 
 INSERT INTO `roles` (`Id`, `Name`, `Description`, `IsActive`) VALUES
 (1, 'Admin', 'Quản trị toàn bộ hệ thống', b'1'),
-(2, 'Staff', 'Nhân viên bán hàng', b'1');
+(2, 'Sales', 'Nhân viên bán hàng', b'1'),
+(3, 'Warehouse', 'Nhân viên kho', b'1'),
+(4, 'Consultant', 'Nhân viên tư vấn', b'1');
 
 -- --------------------------------------------------------
 
@@ -437,6 +582,13 @@ INSERT INTO `types` (`Id`, `Name`, `CategoryId`, `IsActive`) VALUES
 --
 
 --
+-- Indexes for table `activitylogs`
+--
+ALTER TABLE `activitylogs`
+  ADD PRIMARY KEY (`Id`),
+  ADD KEY `StaffId` (`StaffId`);
+
+--
 -- Indexes for table `brands`
 --
 ALTER TABLE `brands`
@@ -480,6 +632,15 @@ ALTER TABLE `detectedlesions`
   ADD KEY `AnalysisId` (`AnalysisId`);
 
 --
+-- Indexes for table `inventorylogs`
+--
+ALTER TABLE `inventorylogs`
+  ADD PRIMARY KEY (`Id`),
+  ADD KEY `ProductVariantId` (`ProductVariantId`),
+  ADD KEY `StaffId` (`StaffId`),
+  ADD KEY `OrderId` (`OrderId`);
+
+--
 -- Indexes for table `notifications`
 --
 ALTER TABLE `notifications`
@@ -513,6 +674,13 @@ ALTER TABLE `orderstatushistory`
   ADD KEY `UpdatedBy` (`UpdatedBy`);
 
 --
+-- Indexes for table `permissions`
+--
+ALTER TABLE `permissions`
+  ADD PRIMARY KEY (`Id`),
+  ADD UNIQUE KEY `Code` (`Code`);
+
+--
 -- Indexes for table `productingredients`
 --
 ALTER TABLE `productingredients`
@@ -534,7 +702,8 @@ ALTER TABLE `productreviews`
   ADD PRIMARY KEY (`Id`),
   ADD KEY `ProductId` (`ProductId`),
   ADD KEY `CustomerId` (`CustomerId`),
-  ADD KEY `OrderId` (`OrderId`);
+  ADD KEY `OrderId` (`OrderId`),
+  ADD KEY `RepliedBy` (`RepliedBy`);
 
 --
 -- Indexes for table `products`
@@ -566,6 +735,13 @@ ALTER TABLE `promotionproducts`
 --
 ALTER TABLE `promotions`
   ADD PRIMARY KEY (`Id`);
+
+--
+-- Indexes for table `rolepermissions`
+--
+ALTER TABLE `rolepermissions`
+  ADD PRIMARY KEY (`RoleId`,`PermissionId`),
+  ADD KEY `PermissionId` (`PermissionId`);
 
 --
 -- Indexes for table `roles`
@@ -609,6 +785,12 @@ ALTER TABLE `types`
 --
 
 --
+-- AUTO_INCREMENT for table `activitylogs`
+--
+ALTER TABLE `activitylogs`
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `brands`
 --
 ALTER TABLE `brands`
@@ -645,6 +827,12 @@ ALTER TABLE `detectedlesions`
   MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `inventorylogs`
+--
+ALTER TABLE `inventorylogs`
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
@@ -667,6 +855,12 @@ ALTER TABLE `orders`
 --
 ALTER TABLE `orderstatushistory`
   MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `permissions`
+--
+ALTER TABLE `permissions`
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- AUTO_INCREMENT for table `productingredients`
@@ -714,7 +908,7 @@ ALTER TABLE `promotions`
 -- AUTO_INCREMENT for table `roles`
 --
 ALTER TABLE `roles`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `skinanalyses`
@@ -745,6 +939,12 @@ ALTER TABLE `types`
 --
 
 --
+-- Constraints for table `activitylogs`
+--
+ALTER TABLE `activitylogs`
+  ADD CONSTRAINT `activitylogs_ibfk_1` FOREIGN KEY (`StaffId`) REFERENCES `staff` (`Id`);
+
+--
 -- Constraints for table `cartitems`
 --
 ALTER TABLE `cartitems`
@@ -762,6 +962,14 @@ ALTER TABLE `carts`
 --
 ALTER TABLE `detectedlesions`
   ADD CONSTRAINT `detectedlesions_ibfk_1` FOREIGN KEY (`AnalysisId`) REFERENCES `skinanalyses` (`Id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `inventorylogs`
+--
+ALTER TABLE `inventorylogs`
+  ADD CONSTRAINT `inventorylogs_ibfk_1` FOREIGN KEY (`ProductVariantId`) REFERENCES `productvariants` (`Id`),
+  ADD CONSTRAINT `inventorylogs_ibfk_2` FOREIGN KEY (`StaffId`) REFERENCES `staff` (`Id`),
+  ADD CONSTRAINT `inventorylogs_ibfk_3` FOREIGN KEY (`OrderId`) REFERENCES `orders` (`Id`);
 
 --
 -- Constraints for table `notifications`
@@ -810,7 +1018,8 @@ ALTER TABLE `productrecommendations`
 ALTER TABLE `productreviews`
   ADD CONSTRAINT `productreviews_ibfk_1` FOREIGN KEY (`ProductId`) REFERENCES `products` (`Id`),
   ADD CONSTRAINT `productreviews_ibfk_2` FOREIGN KEY (`CustomerId`) REFERENCES `customers` (`Id`),
-  ADD CONSTRAINT `productreviews_ibfk_3` FOREIGN KEY (`OrderId`) REFERENCES `orders` (`Id`);
+  ADD CONSTRAINT `productreviews_ibfk_3` FOREIGN KEY (`OrderId`) REFERENCES `orders` (`Id`),
+  ADD CONSTRAINT `productreviews_ibfk_4` FOREIGN KEY (`RepliedBy`) REFERENCES `staff` (`Id`);
 
 --
 -- Constraints for table `products`
@@ -833,6 +1042,13 @@ ALTER TABLE `promotionproducts`
   ADD CONSTRAINT `promotionproducts_ibfk_1` FOREIGN KEY (`PromotionId`) REFERENCES `promotions` (`Id`),
   ADD CONSTRAINT `promotionproducts_ibfk_2` FOREIGN KEY (`ProductId`) REFERENCES `products` (`Id`),
   ADD CONSTRAINT `promotionproducts_ibfk_3` FOREIGN KEY (`ProductVariantId`) REFERENCES `productvariants` (`Id`);
+
+--
+-- Constraints for table `rolepermissions`
+--
+ALTER TABLE `rolepermissions`
+  ADD CONSTRAINT `rolepermissions_ibfk_1` FOREIGN KEY (`RoleId`) REFERENCES `roles` (`Id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `rolepermissions_ibfk_2` FOREIGN KEY (`PermissionId`) REFERENCES `permissions` (`Id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `skinanalyses`
