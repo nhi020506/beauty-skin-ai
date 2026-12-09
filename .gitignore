@@ -161,3 +161,7 @@ venv/
 __pycache__/
 *.pt
 runs/
+
+# Anh upload (giu lai thu muc rong)
+backend/uploads/*
+!backend/uploads/.gitkeep
