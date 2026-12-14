@@ -1,5 +1,5 @@
 // nhan yeu cau ve san pham, goi service, tra ket qua
-const service = require('./products.service');
+const service = require('../services/products.service');
 
 // GET /api/products
 exports.list = async (req, res) => {

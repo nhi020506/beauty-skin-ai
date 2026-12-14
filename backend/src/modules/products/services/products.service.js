@@ -1,5 +1,5 @@
 // cau SQL va xu ly du lieu san pham
-const db = require('../../config/db');
+const db = require('../../../config/db');
 
 // luu y: API phia khach KHONG bao gio tra CostPrice (gia nhap)
 
