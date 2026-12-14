@@ -14,6 +14,7 @@ Ví dụ: `features/products/products.api.js` gọi `GET /api/products`, do `bac
 **Quy ước đặt trang:**
 - Trang **phía khách** nằm trong feature của chức năng đó (vd `carts/CartPage.jsx`).
 - Trang **quản trị** (`/admin/...`) nằm chung trong `features/admin/`, để dễ tìm toàn bộ khu quản trị ở một chỗ. Các trang này gọi API qua file `*.api.js` của feature tương ứng (vd trang Lịch sử kho dùng `inventory/inventory.api.js`).
+- Vì vậy, chức năng **chỉ dành cho nhân viên** thì feature tương ứng **chỉ chứa file api, không có trang**. Đây là quy ước có chủ đích, không phải thiếu. Ví dụ `features/inventory/` chỉ có `inventory.api.js`; trang Tồn kho (`admin/InventoryPage.jsx`) và Lịch sử kho (`admin/InventoryHistoryPage.jsx`) nằm trong `features/admin/`.
 
 ## Danh sách feature
 

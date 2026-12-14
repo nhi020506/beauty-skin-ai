@@ -92,7 +92,17 @@ Không cần sửa `app.js`: cả 12 module đã được gắn sẵn.
 
 Danh sách đường dẫn dự kiến của từng module được ghi sẵn (dạng comment) trong file `<ten>.routes.js` của module đó.
 
-**Quy ước tên:** tên module dùng **số nhiều** (`products`, `carts`, `orders`...). Ngoại lệ có chủ đích: `auth`, `account`, `admin`, `inventory`, `skin-analysis` (là khu vực / danh từ không đếm được, để số nhiều sẽ khó hiểu).
+**Quy ước tên:** tên module dùng **số nhiều** (`products`, `carts`, `orders`...).
+
+Các **ngoại lệ có chủ đích** (đã thống nhất, không đổi sang số nhiều):
+
+| Module | Lý do giữ nguyên |
+|---|---|
+| `account` | Là "tài khoản của tôi" (hồ sơ của khách đang đăng nhập). Đặt `accounts` dễ hiểu nhầm thành danh sách mọi tài khoản |
+| `auth` | Viết tắt của authentication, không có dạng số nhiều |
+| `admin` | Là một khu vực (khu quản trị), không phải một loại dữ liệu |
+| `inventory` | Danh từ không đếm được (kho hàng) |
+| `skin-analysis` | Tên chức năng (phân tích da), giữ đúng tên đã đặt |
 
 ## Thư mục dùng chung (ngoài modules)
 
