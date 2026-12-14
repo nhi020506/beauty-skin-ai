@@ -1,0 +1,8 @@
+# khong chep vao image frontend
+node_modules
+dist
+npm-debug.log*
+.env
+.env.*
+!.env.example
+README.md

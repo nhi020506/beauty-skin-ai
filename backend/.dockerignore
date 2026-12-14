@@ -1,0 +1,9 @@
+# khong chep vao image backend
+node_modules
+npm-debug.log*
+.env
+.env.*
+!.env.example
+uploads/**
+!uploads/**/.gitkeep
+README.md

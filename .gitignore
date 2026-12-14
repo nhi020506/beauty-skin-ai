@@ -162,6 +162,15 @@ __pycache__/
 *.pt
 runs/
 
-# Anh upload (giu lai thu muc rong)
-backend/uploads/*
-!backend/uploads/.gitkeep
+# Anh upload (chi giu lai cac thu muc rong bang .gitkeep)
+backend/uploads/**
+!backend/uploads/**/
+!backend/uploads/**/.gitkeep
+
+# Du lieu va model AI (nang, khong dua len git; chi giu .gitkeep)
+ai-service/dataset/**
+!ai-service/dataset/**/
+!ai-service/dataset/**/.gitkeep
+ai-service/models/**
+!ai-service/models/**/
+!ai-service/models/**/.gitkeep

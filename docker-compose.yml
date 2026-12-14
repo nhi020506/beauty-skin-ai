@@ -1,0 +1,61 @@
+# chay toan bo du an bang Docker: docker compose up --build
+# luu y: neu XAMPP MySQL dang chay o cong 3306 thi database trong Docker dung cong 3307 de khong trung
+
+services:
+  # ---- database ----
+  db:
+    # TODO: XAMPP dang dung MariaDB 10.4 (da het ho tro); chon 10.11 (ban LTS) cho Docker (can xac nhan)
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: beauty_shop
+      # TODO: dang de mat khau root trong giong XAMPP cho de chay thu; dat mat khau that truoc khi dung that
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      # file SQL chi duoc nap 1 lan, khi volume db_data con trong
+      - ./backend/database/beauty_shop.sql:/docker-entrypoint-initdb.d/01_beauty_shop.sql:ro
+      # TODO: nap them cac file trong database/migrations va database/seeds theo thu tu
+
+  # ---- backend ----
+  backend:
+    build: ./backend
+    depends_on:
+      - db
+    environment:
+      PORT: 5050
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ""
+      DB_NAME: beauty_shop
+      AI_SERVICE_URL: http://ai-service:8000
+      # TODO: JWT_SECRET, VNPAY_* doc tu file .env o goc (giai doan 3, 4)
+    ports:
+      - "5050:5050"
+    volumes:
+      - ./backend/uploads:/app/uploads
+
+  # ---- frontend ----
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # trinh duyet goi API tu may nguoi dung nen dung localhost, khong dung ten service
+        VITE_API_URL: http://localhost:5050/api
+    depends_on:
+      - backend
+    ports:
+      - "5180:80"
+
+  # ---- ai-service ----
+  ai-service:
+    build: ./ai-service
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ai-service/models:/app/models:ro
+
+volumes:
+  db_data:

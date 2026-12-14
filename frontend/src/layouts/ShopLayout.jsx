@@ -9,6 +9,8 @@ export default function ShopLayout() {
       <header className="shop-header">
         <Link to="/">Trang chủ</Link>
         <Link to="/products">Sản phẩm</Link>
+        <Link to="/skin-analysis">Phân tích da</Link>
+        <Link to="/consultation">Tư vấn</Link>
         <Link to="/cart">Giỏ hàng</Link>
         <Link to="/account">Tài khoản</Link>
       </header>

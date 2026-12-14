@@ -1,0 +1,11 @@
+# khong chep vao image ai-service
+venv
+.venv
+__pycache__
+*.pyc
+dataset
+models
+runs
+train
+*.pt
+README.md
