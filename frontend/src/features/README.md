@@ -11,19 +11,27 @@ Frontend được chia **theo chức năng**. Mỗi chức năng là một thư 
 
 Ví dụ: `features/products/products.api.js` gọi `GET /api/products`, do `backend/src/modules/products/` xử lý.
 
+**Quy ước đặt trang:**
+- Trang **phía khách** nằm trong feature của chức năng đó (vd `carts/CartPage.jsx`).
+- Trang **quản trị** (`/admin/...`) nằm chung trong `features/admin/`, để dễ tìm toàn bộ khu quản trị ở một chỗ. Các trang này gọi API qua file `*.api.js` của feature tương ứng (vd trang Lịch sử kho dùng `inventory/inventory.api.js`).
+
 ## Danh sách feature
 
-| Feature | Trang | Gọi API module |
+| Feature | Trang phía khách | Gọi API module |
 |---|---|---|
 | `home` | HomePage (`/`) | dùng lại `products.api.js` |
 | `products` | ProductListPage (`/products`), ProductDetailPage (`/products/:id`) | `products` |
+| `categories` | CategoryProductsPage (`/categories/:id`) | `categories` |
 | `auth` | LoginPage (`/login`), AdminLoginPage (`/admin/login`) | `auth` |
 | `account` | AccountPage (`/account`) | `account` |
-| `cart` | CartPage (`/cart`), CheckoutPage (`/checkout`) | `cart` |
+| `carts` | CartPage (`/cart`), CheckoutPage (`/checkout`) | `carts` |
 | `orders` | OrdersPage (`/orders`) | `orders` |
-| `reviews` | (chưa có trang riêng, đánh giá hiện trong chi tiết sản phẩm) | `reviews` |
-| `admin` | DashboardPage, ProductsPage, ProductFormPage, InventoryPage, AdminOrdersPage, CustomersPage, ReviewsPage, StaffPage, RolesPage (`/admin/...`) | `admin` |
-| `ai` | (làm sau: phân tích da, phát hiện mụn) | `ai` |
+| `payments` | PaymentResultPage (`/payment/result`) | `payments` |
+| `reviews` | ReviewFormPage (`/orders/:id/review`) | `reviews` |
+| `consultations` | ConsultationRequestPage (`/consultation`) | `consultations` |
+| `skin-analysis` | SkinAnalysisPage (`/skin-analysis`) | `skin-analysis` |
+| `inventory` | (không có trang khách, chỉ có `inventory.api.js` cho trang quản trị) | `inventory` |
+| `admin` | Trang quản trị (`/admin/...`): DashboardPage, ProductsPage, ProductFormPage, CategoriesPage, InventoryPage, InventoryHistoryPage, AdminOrdersPage, CustomersPage, ReviewsPage, PromotionsPage, ConsultationsPage, StaffPage, RolesPage | `admin` và các module liên quan |
 
 ## Thư mục dùng chung (ngoài features)
 
@@ -31,5 +39,6 @@ Ví dụ: `features/products/products.api.js` gọi `GET /api/products`, do `bac
 - `layouts/` – khung trang: ShopLayout (cửa hàng), AdminLayout (quản trị)
 - `router/` – khai báo tất cả đường dẫn
 - `context/` – trạng thái đăng nhập (AuthContext)
-- `services/api.js` – địa chỉ API và hàm gọi chung
+- `services/api.js` – địa chỉ API (đọc từ biến `VITE_API_URL` trong `.env`, mặc định `http://localhost:5050/api`)
 - `styles/global.css` – biến màu, font, style chung
+- `assets/` – ảnh, icon (vd ảnh trang đăng nhập quản trị)

@@ -7,9 +7,13 @@ const menu = [
   { to: '/admin/orders', label: 'Đơn hàng' },
   { to: '/admin/products', label: 'Sản phẩm' },
   { to: '/admin/products/new', label: 'Thêm sản phẩm' },
+  { to: '/admin/categories', label: 'Danh mục & Thương hiệu' },
   { to: '/admin/inventory', label: 'Tồn kho' },
+  { to: '/admin/inventory/history', label: 'Lịch sử kho' },
   { to: '/admin/customers', label: 'Khách hàng' },
   { to: '/admin/reviews', label: 'Đánh giá' },
+  { to: '/admin/promotions', label: 'Khuyến mãi' },
+  { to: '/admin/consultations', label: 'Phiếu tư vấn' },
   { to: '/admin/staff', label: 'Nhân viên' },
   { to: '/admin/roles', label: 'Phân quyền' },
 ]
